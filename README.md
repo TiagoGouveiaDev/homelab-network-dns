@@ -1,2 +1,35 @@
-# homelab-network-dns
-Self-hosted local DNS, ad-blocking, and reverse proxy homelab built with Docker Compose, AdGuard Home, and Nginx Proxy Manager on Ubuntu Server.
+# Self-Hosted Network & DNS Homelab
+
+A containerized local DNS, ad-blocking, and reverse proxy stack deployed on Ubuntu Server using Docker Compose. This project provides custom local domain resolution (`*.home.arpa`), centralized service routing, and network-level filtering without relying on raw IP addresses and port numbers.
+
+## Architecture & Tech Stack
+
+- **Hypervisor / OS:** Ubuntu Server 26.04 LTS (VirtualBox VM with Bridged Networking)
+- **Containerization:** Docker & Docker Compose
+- **DNS & Ad-Blocking:** [AdGuard Home](https://adguard.com/en/adguard-home/overview.html)
+- **Reverse Proxy:** [Nginx Proxy Manager (NPM)](https://nginxproxymanager.com/)
+
+### Traffic Flow
+`Client Request (adguard.home.arpa)` → `AdGuard Home (Port 53 - DNS Rewrite to VM IP)` → `Nginx Proxy Manager (Port 80)` → `Target Container Service`
+
+## Key Configurations & Challenges Solved
+
+1. **Port 53 Conflict (`systemd-resolved`):**
+   Disabled the default Ubuntu stub listener (`DNSStubListener=no` in `/etc/systemd/resolved.conf`) to allow AdGuard Home to bind directly to port 53 (TCP/UDP).
+2. **Container Port Mapping:**
+   Exposed AdGuard Home's web interface on host port `8080` (`8080:80`) to avoid colliding with Nginx Proxy Manager on port `80`.
+3. **Local DNS Rewrites (`.home.arpa`):**
+   Configured AdGuard Home DNS rewrites to resolve internal domains directly to the server's LAN IP (`192.168.1.179`):
+   - `adguard.home.arpa` → `192.168.1.179`
+   - `npm.home.arpa` → `192.168.1.179`
+4. **Reverse Proxy Routing:**
+   Created Proxy Hosts in Nginx Proxy Manager with *Block Common Exploits* enabled:
+   - `adguard.home.arpa` → `http://192.168.1.179:8080`
+   - `npm.home.arpa` → `http://192.168.1.179:81`
+
+## Deployment
+
+### 1. Clone the repository
+```bash
+git clone [https://github.com/TiagoGouveiaDev/homelab-network-dns.git](https://github.com/TiagoGouveiaDev/homelab-network-dns.git)
+cd homelab-network-dns
