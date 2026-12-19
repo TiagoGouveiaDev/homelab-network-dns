@@ -76,6 +76,4 @@ Address: 192.168.1.179
 
 > **Troubleshooting Note:** When testing from Windows clients on dual-stack networks, the OS may prioritize the ISP router's IPv6 DNS server over a manually configured IPv4 DNS server, and privacy-focused browsers (e.g., LibreWolf/Firefox) may bypass local DNS via DNS over HTTPS (DoH). Disabling IPv6 DNS override or DoH ensures local `.home.arpa` queries reach AdGuard Home.
 
-## Roadmap
-- [ ] Static IP / DHCP reservation on the router
-- [ ] Automate server hardening and provisioning with Ansible (Project 2)
+
