@@ -41,7 +41,7 @@ A containerized local DNS, ad-blocking, and reverse proxy stack deployed on Ubun
 
 ### 1. Clone the repository
 ```bash
-git clone [https://github.com/TiagoGouveiaDev/homelab-network-dns.git](https://github.com/TiagoGouveiaDev/homelab-network-dns.git)
+git clone https://github.com/TiagoGouveiaDev/homelab-network-dns.git
 cd homelab-network-dns
 ```
 
